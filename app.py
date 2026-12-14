@@ -1,10 +1,10 @@
 APP_NAME = "Git Boss Practice"
 APP_VERSION = "1.0.0"
-APP_STATUS = "greeting-ready"
+APP_STATUS = "active"
 
 
 def get_greeting(name: str) -> str:
-    return f"Xin chao {name}! Welcome to {APP_NAME} (v{APP_VERSION})."
+    return f"[{APP_STATUS.upper()}] Xin chao {name}! Welcome to {APP_NAME} (v{APP_VERSION})."
 
 
 if __name__ == "__main__":
