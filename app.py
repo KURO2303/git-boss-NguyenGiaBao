@@ -4,7 +4,7 @@ APP_STATUS = "active"
 
 
 def get_greeting(name: str) -> str:
-    return f"[{APP_STATUS.upper()}] Hello, {name}! Welcome to {APP_NAME}."
+    return f"[{APP_STATUS.upper()}] Xin chao {name}! Welcome to {APP_NAME} (v{APP_VERSION})."
 
 
 if __name__ == "__main__":
