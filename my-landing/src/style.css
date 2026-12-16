@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: system-ui, -apple-system, sans-serif;
+  --color-brand: #2563eb;
+  --color-brand-hover: #1d4ed8;
+}
