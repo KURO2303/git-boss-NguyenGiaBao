@@ -1,0 +1,19 @@
+# Giai đoạn 1: Build giao diện Vite (HTML/CSS/JS)
+FROM node:20-alpine AS frontend
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN npm run build
+
+# Giai đoạn 2: Chạy PHP + Apache với code đã build
+FROM php:8.2-apache
+# Copy toàn bộ file tĩnh từ Vite dist/ vào thư mục web root
+COPY --from=frontend /app/dist /var/www/html
+# Copy thư mục api/ (chứa calculate.php và các file php khác)
+COPY api /var/www/html/api
+
+# Cấp quyền cho Apache (cần thiết nếu bạn dùng SQLite)
+RUN chown -R www-data:www-data /var/www/html
+
+EXPOSE 80
