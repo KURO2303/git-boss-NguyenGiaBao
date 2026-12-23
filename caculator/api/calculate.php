@@ -34,13 +34,22 @@ function getDiscountRate(string $code): ?float {
         return 0.0; // Không nhập mã -> không giảm
     }
 
-    return match (strtoupper($code)) {
-        'CODESTAR10' => 0.10, // Giảm 10%
-        'SINHVIEN15' => 0.15, // Giảm 15%
-        'VIP20'      => 0.20, // Giảm 20%
-        default      => null, // Mã sai
-    };
+    $dbPath = __DIR__ . '/coupons.sqlite';
+    $pdo = new PDO('sqlite:' . $dbPath);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+    $stmt = $pdo->prepare('
+        SELECT discount_rate
+        FROM coupons
+        WHERE code = :code AND is_active = 1
+        LIMIT 1
+    ');
+    $stmt->execute([':code' => strtoupper($code)]);
+
+    $rate = $stmt->fetchColumn();
+    return $rate !== false ? (float)$rate : null;
 }
+
 
 // 4. Tính bảng chi tiết trả góp từng tháng
 function calculateInstallments(int $finalPrice, int $months): array {
