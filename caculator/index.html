@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Máy tính học phí Codestar</title>
+  </head>
+  <body class="bg-slate-950 text-slate-100 min-h-screen">
+    <main class="max-w-xl mx-auto px-4 py-10">
+      <header class="mb-8">
+        <h1 class="text-3xl font-bold text-sky-400">Máy tính học phí Codestar</h1>
+        <p class="text-slate-400 mt-1 text-sm">
+          Mã giảm giá thử: <code class="text-emerald-400">CODESTAR10</code>,
+          <code class="text-emerald-400">SINHVIEN15</code>,
+          <code class="text-emerald-400">VIP20</code>
+        </p>
+      </header>
+
+      <form
+        id="tuition-form"
+        method="POST"
+        action="/api/calculate.php"
+        class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5 mb-6"
+      >
+        <div>
+          <label for="course" class="block text-sm font-medium text-slate-300 mb-1.5">
+            Chọn khoá học
+          </label>
+          <select
+            id="course"
+            name="course"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2.5 text-slate-100 focus:outline-none focus:border-sky-500"
+          >
+            <option value="">-- Chọn khoá học --</option>
+            <option value="FE">Frontend (FE) — 8.000.000 ₫</option>
+            <option value="BE">Backend (BE) — 9.000.000 ₫</option>
+            <option value="Fullstack">Fullstack (FE + BE) — 15.000.000 ₫</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="discount" class="block text-sm font-medium text-slate-300 mb-1.5">
+            Mã giảm giá (không bắt buộc)
+          </label>
+          <input
+            id="discount"
+            name="discount"
+            type="text"
+            placeholder="VD: CODESTAR10"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2.5 text-slate-100 focus:outline-none focus:border-sky-500"
+          />
+        </div>
+
+        <div>
+          <span class="block text-sm font-medium text-slate-300 mb-2">Hình thức thanh toán</span>
+          <div class="flex gap-4">
+            <label class="flex items-center gap-2 cursor-pointer text-sm">
+              <input type="radio" name="payment_type" value="full" class="accent-sky-500" />
+              <span>Trả thẳng 1 lần</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer text-sm">
+              <input type="radio" name="payment_type" value="installment_3" checked class="accent-sky-500" />
+              <span>Trả góp 3 tháng</span>
+            </label>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold py-2.5 cursor-pointer transition"
+        >
+          Tính học phí
+        </button>
+      </form>
+
+      <div id="result"></div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
