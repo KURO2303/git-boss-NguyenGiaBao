@@ -56,7 +56,7 @@ $students = $service->listAll();
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <title>Cổng đăng ký học Codestar (OOP)</title>
+    <title>Cổng đăng ký học Codestar</title>
     <style>
         body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
         .card { background: #1e293b; padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; }
@@ -70,7 +70,7 @@ $students = $service->listAll();
     </style>
 </head>
 <body>
-    <h1>Cổng đăng ký học Codestar (OOP)</h1>
+    <h1>Cổng đăng ký học Codestar</h1>
 
     <?php if ($success): ?><div class="ok"><?= e($success) ?></div><?php endif; ?>
     <?php if ($errors): ?>
